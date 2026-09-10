@@ -39,6 +39,7 @@ npm run dev                 # Vite dev server; BASE_URL in src/utils/apiPaths.js
 
 ## Housekeeping note
 
-The original commits tracked `node_modules`, uploaded images and a `.env`. They are untracked
-now and ignored; the credentials that were in that `.env` are still in the git history and have
-been treated as exposed (rotated at the provider), so nothing in the history grants access.
+The original commits tracked `node_modules`, uploaded images and a `backend/.env` holding a
+MongoDB Atlas URI and a JWT secret. On 2026-09-10 the history was rewritten to drop all of
+them from every commit. The Atlas account behind that URI is no longer accessible, so the
+credential could not be rotated; the cluster only ever held course-project test data.
